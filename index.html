@@ -977,6 +977,64 @@
       .muted { color: var(--ink-secondary); font-size: 0.93rem; }
       .small { color: var(--ink-muted); font-size: 0.82rem; }
       .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.15rem;
+        margin-block-start: 1.5rem;
+      }
+      @media (min-width: 960px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .gallery-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+      }
+      .gallery-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+      }
+      .gallery-thumb {
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--surface-alt);
+        cursor: pointer;
+        border: 0;
+        padding: 0;
+        display: block;
+        inline-size: 100%;
+      }
+      .gallery-thumb img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .gallery-thumb.is-portrait img {
+        object-position: center 22%;
+      }
+      .gallery-cap {
+        padding: 0.85rem 1rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        font-size: 0.84rem;
+      }
+      .gallery-cap strong { color: var(--ink); font-size: 0.92rem; }
+      .gallery-credit { color: var(--ink-muted); font-size: 0.76rem; }
+      .milli-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-block-start: 1.5rem;
+      }
     }
 
     @layer motion {
@@ -1023,8 +1081,9 @@
       <nav class="nav-desktop" aria-label="Ana menü">
         <ul>
           <li><a href="#portallar">Portallar</a></li>
-          <li><a href="#donusum">Yapılan İyileştirmeler</a></li>
-          <li><a href="#moduller">Yeni Modüller</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#milli-teknoloji">Milli Teknoloji</a></li>
+          <li><a href="#donusum">İyileştirmeler</a></li>
           <li><a href="#seffaflik">Şeffaflık</a></li>
           <li><a href="#sss">SSS</a></li>
         </ul>
@@ -1061,8 +1120,9 @@
   <nav id="mobileMenu" class="mobile-popover" popover="auto" aria-label="Mobil menü">
     <ul>
       <li><a href="#portallar">Portallar</a></li>
-      <li><a href="#donusum">Yapılan İyileştirmeler</a></li>
-      <li><a href="#moduller">Yeni Modüller</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#milli-teknoloji">Milli Teknoloji</a></li>
+      <li><a href="#donusum">İyileştirmeler</a></li>
       <li><a href="#seffaflik">Şeffaflık</a></li>
       <li><a href="#sss">SSS</a></li>
     </ul>
@@ -1078,14 +1138,14 @@
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <span class="kicker">T.C. Kastamonu Belediyesi · v3.0 Dönüşümü</span>
-            <h1 id="main-heading" tabindex="-1">Kastamonu için güvenilir, şeffaf ve sürdürülebilir akıllı şehir altyapısı.</h1>
+            <span class="kicker">T.C. Kastamonu Belediyesi · v3.1 Dönüşümü</span>
+            <h1 id="main-heading" tabindex="-1">Kastamonu için güvenilir, milli teknoloji uyumlu ve kuantum sonrası hazır akıllı şehir altyapısı.</h1>
             <p class="lead">
-              Dijital Kurum Arşivi, Coğrafi Bilgi Sistemi (CBS), Kent Mobil ve Kurumsal Proje Yönetimi (PYS) portallarını tek çatı altında toplayan platform; A-Z teknik denetimle güçlendirilmiş ve şehre özgü yedi yeni modülle genişletilmiştir.
+              Dijital Kurum Arşivi, CBS, Kent Mobil ve PYS portallarına ek olarak; 20 mahalle akıllı otopark ve GES/BESS EV şarj ağı, insansız hizmetler (Pardus kiosk &amp; SHT-İHA 2026), native Togg uygulaması (Flutter PoC) ve gerçek hibrit PQC (<code>NIST FIPS 203/204</code>) katmanı devreye alınmıştır.
             </p>
             <div class="hero-actions">
-              <a href="#portallar" class="btn btn-primary">Uygulama Ekranlarını Gör</a>
-              <a href="#donusum" class="btn">Neler İyileştirildi?</a>
+              <a href="#portallar" class="btn btn-primary">Canlı Ekranları Gör</a>
+              <a href="#galeri" class="btn">Kastamonu Galerisi</a>
             </div>
             <p class="small">Kaynak depolar kurumsal gizlilik nedeniyle özel (private) tutulmaktadır; bu sayfa yalnızca mimari özeti ve doğrulanan çıktıları paylaşır.</p>
           </div>
@@ -1095,7 +1155,7 @@
               <img src="./assets/hero-kastamonu.jpg" alt="Kastamonu'nun tarihi konakları, Saat Kulesi, taş köprülü dere yatağı ve kalesini gün doğumunda gösteren temsili mimari görsel" width="1280" height="720" fetchpriority="high">
             </div>
             <figcaption class="hero-caption">
-              <span>Temsili mimari görsel — Kastamonu tarihi doku, Saat Kulesi ve Kale</span>
+              <span>Temsili mimari konsept — Kastamonu tarihi doku, Saat Kulesi ve Kale</span>
               <span class="mono">41.3887° K · 33.7827° D</span>
             </figcaption>
           </figure>
@@ -1103,37 +1163,41 @@
 
         <div class="metrics-strip" aria-label="Doğrulanmış platform özet göstergeleri">
           <div class="metric-cell">
-            <div class="metric-num">4</div>
-            <div class="metric-lbl">Entegre belediye portalı</div>
+            <div class="metric-num">20</div>
+            <div class="metric-lbl">Kastamonu Merkez pilot mahalle</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-num">26</div>
-            <div class="metric-lbl">Müdürlük kapsamı</div>
+            <div class="metric-num">815 / 63</div>
+            <div class="metric-lbl">Akıllı park yeri / EV şarj soketi</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-num">7</div>
-            <div class="metric-lbl">Kastamonu'ya özgü yeni modül</div>
+            <div class="metric-num">612 kWp</div>
+            <div class="metric-lbl">GES kurulu güç · 1.370 kWh BESS</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-num">EPSG:5255</div>
-            <div class="metric-lbl">ITRF96 / TM33 projeksiyon</div>
+            <div class="metric-num">FIPS 203/204</div>
+            <div class="metric-lbl">Hibrit PQC (Rust &harr; Node)</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GERÇEK 4 PORTAL VİTRİNİ -->
+    <!-- GERÇEK PORTAL VİTRİNİ -->
     <section id="portallar" class="band">
       <div class="container">
         <span class="kicker">01 · Uygulama Vitrini</span>
-        <h2>Dört portal, gerçek çalışan ekranlar</h2>
+        <h2>Çalışan portallar ve yeni v3.1 modülleri</h2>
         <p class="section-lead">
-          Yenilenen arayüzlerden alınan gerçek ekran görüntülerini aşağıdan sekme değiştirerek inceleyebilirsiniz. Büyütmek için ekran görüntüsüne tıklayın.
+          Yenilenen <code>Inter</code> + <code>Plus Jakarta Sans</code> arayüzlerden, 20 mahalle GES şarj modülünden, insansız hizmetlerden, hibrit PQC/CBOM panelinden ve Flutter native Togg uygulamasından alınan gerçek ekran görüntülerini inceleyebilirsiniz.
         </p>
 
         <div class="tab-strip" role="tablist" aria-label="Portal ekran görüntüleri" id="portalTabs">
           <button type="button" class="tab-btn" role="tab" data-portal="arsiv" aria-selected="true" id="tab-arsiv" aria-controls="portalPanel">Dijital Kurum Arşivi</button>
           <button type="button" class="tab-btn" role="tab" data-portal="cbs" aria-selected="false" id="tab-cbs" aria-controls="portalPanel">Akıllı Şehir ve CBS</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="otopark" aria-selected="false" id="tab-otopark" aria-controls="portalPanel">Otopark &amp; GES Şarj</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="insansiz" aria-selected="false" id="tab-insansiz" aria-controls="portalPanel">İnsansız Hizmetler</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="pqc" aria-selected="false" id="tab-pqc" aria-controls="portalPanel">Hibrit PQC &amp; CBOM</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="togg" aria-selected="false" id="tab-togg" aria-controls="portalPanel">Togg Native (Flutter)</button>
           <button type="button" class="tab-btn" role="tab" data-portal="pys" aria-selected="false" id="tab-pys" aria-controls="portalPanel">PYS ve Bütçe</button>
           <button type="button" class="tab-btn" role="tab" data-portal="mobil" aria-selected="false" id="tab-mobil" aria-controls="portalPanel">Kent Mobil</button>
         </div>
@@ -1207,12 +1271,170 @@
     <section id="moduller" class="band">
       <div class="container">
         <span class="kicker">03 · Yeni Katkılar</span>
-        <h2>Kastamonu'ya özgü 7 akıllı şehir modülü</h2>
+        <h2>Kastamonu'ya özgü akıllı şehir modülleri</h2>
         <p class="section-lead">
-          Genel amaçlı şablonlar yerine şehrin coğrafyası, kış koşulları, tarihi dokusu ve belediye mevzuatına göre kurgulanan modüller. Teknik kapsam için kartlara tıklayın.
+          Genel amaçlı şablonlar yerine şehrin coğrafyası, kış koşulları, tarihi dokusu, 20 mahallelik otopark/GES ihtiyacı ve belediye mevzuatına göre kurgulanan modüller. Teknik kapsam için kartlara tıklayın.
         </p>
 
         <div class="bento-grid" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- KASTAMONU FOTOĞRAF VE KONSEPT GALERİSİ -->
+    <section id="galeri">
+      <div class="container">
+        <span class="kicker">03.1 · Saha ve Konsept Görselleri</span>
+        <h2>Kastamonu'dan gerçek fotoğraflar ve mimari konseptler</h2>
+        <p class="section-lead">
+          Gerçek şehir fotoğrafları Wikimedia Commons'tan Creative Commons lisansıyla ve fotoğrafçı atfıyla alınmıştır. Gelecek projeksiyonunu gösteren 4 görsel açıkça <strong>"Temsili mimari konsept"</strong> olarak etiketlenmiştir. Büyütmek için görsellere tıklayın.
+        </p>
+
+        <div class="gallery-grid" id="photoGallery">
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/nasrullah-meydani.jpg" data-lb-title="Nasrullah Meydanı — Kastamonu (Gerçek Fotoğraf)">
+              <img src="./assets/photos/nasrullah-meydani.jpg" alt="Kastamonu Nasrullah Meydanı gerçek fotoğrafı" width="1280" height="851" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Nasrullah Meydanı</strong>
+              <span class="badge badge-ok" style="align-self:flex-start;">Gerçek Fotoğraf</span>
+              <span class="gallery-credit">Foto: Dosseman · Wikimedia Commons (CC BY-SA 4.0)</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/nasrullah-camii.jpg" data-lb-title="Nasrullah Camii — Kastamonu (Gerçek Fotoğraf)">
+              <img src="./assets/photos/nasrullah-camii.jpg" alt="Kastamonu Nasrullah Camii gerçek fotoğrafı" width="1280" height="960" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Nasrullah Camii</strong>
+              <span class="badge badge-ok" style="align-self:flex-start;">Gerçek Fotoğraf</span>
+              <span class="gallery-credit">Foto: Nedim Ardoğa · Wikimedia Commons (CC BY-SA 3.0)</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/kastamonu-kalesi.jpg" data-lb-title="Kastamonu Kalesi (Gerçek Fotoğraf)">
+              <img src="./assets/photos/kastamonu-kalesi.jpg" alt="Kastamonu Kalesi gerçek fotoğrafı" width="1280" height="852" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Kastamonu Kalesi</strong>
+              <span class="badge badge-ok" style="align-self:flex-start;">Gerçek Fotoğraf</span>
+              <span class="gallery-credit">Foto: Dosseman · Wikimedia Commons (CC BY-SA 4.0)</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb is-portrait" data-lb-src="./assets/photos/saat-kulesi.jpg" data-lb-title="Kastamonu Tarihi Saat Kulesi (Gerçek Fotoğraf)">
+              <img src="./assets/photos/saat-kulesi.jpg" alt="Kastamonu Saat Kulesi gerçek fotoğrafı" width="1280" height="1912" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Tarihi Saat Kulesi</strong>
+              <span class="badge badge-ok" style="align-self:flex-start;">Gerçek Fotoğraf</span>
+              <span class="gallery-credit">Foto: Acar54 · Wikimedia Commons (CC BY-SA 4.0)</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/kastamonu-konak.jpg" data-lb-title="Kastamonu Tarihi Konak Mimarisi (Gerçek Fotoğraf)">
+              <img src="./assets/photos/kastamonu-konak.jpg" alt="Yeşillikler içinde tarihi Kastamonu konağı" width="1024" height="680" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Tarihi Kastamonu Konağı</strong>
+              <span class="badge badge-ok" style="align-self:flex-start;">Gerçek Fotoğraf</span>
+              <span class="gallery-credit">Kaynak: Panoramio / Wikimedia Commons (CC BY 3.0)</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/ges-sarj-otopark.jpg" data-lb-title="GES Kanopili Akıllı Otopark ve EV Şarj İstasyonu (Temsili mimari konsept)">
+              <img src="./assets/photos/ges-sarj-otopark.jpg" alt="Güneş enerjili otopark ve elektrikli araç şarj istasyonu temsili mimari konsepti" width="1280" height="720" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>GES Kanopili Akıllı Otopark &amp; Şarj</strong>
+              <span class="badge badge-info" style="align-self:flex-start;">Temsili mimari konsept</span>
+              <span class="gallery-credit">612 kWp GES + 1.370 kWh BESS 20 mahalle hedef tasarımı</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/kuzeykent-pr.jpg" data-lb-title="Kuzeykent P+R Transfer ve Şarj Merkezi (Temsili mimari konsept)">
+              <img src="./assets/photos/kuzeykent-pr.jpg" alt="Kış şartlarında Park Et Devam Et ve şarj alanı temsili mimari konsepti" width="1280" height="720" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>Kuzeykent P+R ve Kış Şarj Alanı</strong>
+              <span class="badge badge-info" style="align-self:flex-start;">Temsili mimari konsept</span>
+              <span class="gallery-credit">120 park yeri, 6 soket ve V2G kış transfer kurgusu</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/akilli-kiosk.jpg" data-lb-title="7/24 Pardus Kiosk ve Akıllı Evrak Dolabı (Temsili mimari konsept)">
+              <img src="./assets/photos/akilli-kiosk.jpg" alt="7/24 insansız belediye hizmet kiosku ve akıllı dolap temsili mimari konsepti" width="1280" height="720" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>7/24 Pardus Kiosk &amp; Akıllı Dolap</strong>
+              <span class="badge badge-info" style="align-self:flex-start;">Temsili mimari konsept</span>
+              <span class="gallery-credit">Pardus 23 + Liderahenk + TROY/BKM temaslı konsept</span>
+            </div>
+          </article>
+          <article class="gallery-card reveal">
+            <button type="button" class="gallery-thumb" data-lb-src="./assets/photos/sivil-iha-kesif.jpg" data-lb-title="SHT-İHA 2026 Sivil Gözlem İHA Görevi (Temsili mimari konsept)">
+              <img src="./assets/photos/sivil-iha-kesif.jpg" alt="Karaçomak havzasında sivil belediye gözlem İHA temsili mimari konsepti" width="1280" height="720" loading="lazy">
+            </button>
+            <div class="gallery-cap">
+              <strong>SHT-İHA 2026 Sivil Gözlem İHA</strong>
+              <span class="badge badge-info" style="align-self:flex-start;">Temsili mimari konsept</span>
+              <span class="gallery-credit">Remote ID, İHATTYS izinli, PQC imzalı 3 yıl saklama</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MİLLİ TEKNOLOJİ EKOSİSTEMİ -->
+    <section id="milli-teknoloji" class="band">
+      <div class="container">
+        <span class="kicker">03.2 · Milli Teknoloji Hamlesi</span>
+        <h2>Açık standartlı yerli ve milli teknoloji entegrasyonları</h2>
+        <p class="section-lead">
+          4734 Sayılı Kamu İhale Kanunu gereği marka bağımlılığı yaratmadan; tüm yerli ve milli sistemlerle açık protokoller (<code>OCPP 2.0.1</code>, <code>OCPI 2.2.1</code>, <code>MAVLink</code>, <code>ISO 20022</code>, <code>FIPS 203/204</code>) üzerinden entegrasyon SPI adaptörleri hazırlanmıştır.
+        </p>
+
+        <div class="milli-grid">
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">Togg / Trumore / Trugo</h3>
+            <p class="small">TruOS / TruStore PoC, OCPI 2.2.1 dolaşım, Aktekke belediye filosu ve EPDK uyumlu %20 sadakat tarifesi.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">Siro Batarya Depolama</h3>
+            <p class="small">20 mahalle GES kanopilerinde 1.370 kWh BESS ve Utrecht modeli V2G pik saat şebeke desteği.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">TROY / BKM Ödeme</h3>
+            <p class="small">Otopark, şarj ve 7/24 kiosk ödemelerinde ISO 20022 uyumlu yerli kart altyapısı (kart verisi saklanmaz).</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">ASELSAN SMARTFLOW ITS</h3>
+            <p class="small">DATEX II ve MQTT üzerinden kavşak yoğunluk analizi ve VMS boş otopark yönlendirme.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">TÜBİTAK Pardus &amp; Liderahenk</h3>
+            <p class="small">7/24 insansız belediye kiosklarında yerli işletim sistemi ve LDAPS merkezi politika yönetimi.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">TÜBİTAK Kamu SM</h3>
+            <p class="small">5070 S.K. nitelikli e-imza ve RFC 3161 zaman damgası adaptörü.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-warn">SANDBOX ADAPTÖR</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">SHGM İHATTYS / SHT-İHA 2026</h3>
+            <p class="small">Remote ID, insan onaylı sivil İHA görevleri ve Ed25519+ML-DSA-65 imzalı 3 yıllık telemetri saklama.</p>
+          </div>
+          <div class="card reveal">
+            <span class="badge badge-ok">AKTİF YEREL ÇIKTI</span>
+            <h3 style="margin-block:0.5rem 0.25rem;">TÜBİTAK MTA &amp; Kastamonu Üni.</h3>
+            <p class="small">DCAT-AP Açık Veri v2 (CSV/JSON/GeoJSON) ile afet, taşkın, otopark ve enerji Ar-Ge paylaşımı.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1252,9 +1474,14 @@
                 <td>Ed25519 (RFC 8032), AES-256-GCM zarf şifreleme, SHA-256/512 ve RFC 6962 tek yaprak yükseltmeli Merkle ağacı.</td>
               </tr>
               <tr>
+                <td><strong>Hibrit Kuantum Sonrası (NIST FIPS 203/204) &amp; CBOM</strong></td>
+                <td><span class="badge badge-ok">GERÇEK (YAZILIM)</span></td>
+                <td><code>X25519+ML-KEM-768</code> ve <code>Ed25519+ML-DSA-65</code> hem Node.js (<code>@noble/post-quantum@0.8.1</code>) hem Rust (<code>fips203</code>/<code>fips204</code>) katmanında çapraz uyumlu olarak doğrulandı. <strong>FIPS 140-3 CMVP sertifikası ve donanım HSM/vTPM kökü yoktur; canlı TLS 1.3 <code>X25519MLKEM768</code> için <code>OpenSSL 3.5+</code> ters proxy önerilir.</strong></td>
+              </tr>
+              <tr>
                 <td><strong>Rust Çekirdek Çalışma Alanı</strong></td>
                 <td><span class="badge badge-info">ÇEKİRDEK</span></td>
-                <td><code>kb-crypto</code>, <code>kb-core</code>, <code>kb-archive</code>, <code>kb-gis</code> ve ikincil prototip <code>kb-server</code>; kritik mantık ve güvenlik hataları giderilip <strong>18/18</strong> birim ve HTTP testiyle doğrulandı.</td>
+                <td><code>kb-crypto</code>, <code>kb-core</code>, <code>kb-archive</code>, <code>kb-gis</code> ve ikincil prototip <code>kb-server</code>; <strong>20/20</strong> birim/HTTP testi + Rust &harr; Node PQC çapraz doğrulaması yeşil.</td>
               </tr>
               <tr>
                 <td><strong>e-Devlet, KPS, e-Belediye ve MEGSIS</strong></td>
@@ -1262,14 +1489,9 @@
                 <td>Resmi kurum sözleşmesi ve özel ağ erişimi gerektirir; ortam değişkenleri tanımlanmadığında açıkça <code>SANDBOX</code> modunda çalışır.</td>
               </tr>
               <tr>
-                <td><strong>TÜBİTAK Kamu SM 5070, LDAP ve Fiziksel IoT</strong></td>
+                <td><strong>Togg/Trugo, EPDK, Siro, TROY, ASELSAN, Pardus, SHGM</strong></td>
                 <td><span class="badge badge-warn">ADAPTÖR / SANDBOX</span></td>
-                <td>Gerçek PKCS#11 akıllı kart, LDAPS sunucusu veya saha sensör ağı bağlanana kadar simülasyon etiketli SPI adaptörü olarak çalışır.</td>
-              </tr>
-              <tr>
-                <td><strong>Kuantum Sonrası (FIPS 203/204) ve vTPM</strong></td>
-                <td><span class="badge badge-road">YOL HARİTASI</span></td>
-                <td>Doğrulanmamış yer tutucu iddialar kaldırıldı; standart PQC kütüphaneleri ve donanım HSM/TPM entegrasyonu bir sonraki faz hedefidir.</td>
+                <td>Kamusal self-servis API veya donanım HSM/saha sensör ağı bağlanana kadar açık standartlı (4734 S.K.) SPI adaptörleri <code>SANDBOX</code> modunda çalışır.</td>
               </tr>
             </tbody>
           </table>
@@ -1291,17 +1513,17 @@
           <li class="card reveal">
             <span class="phase-tag">FAZ 02 · TAMAMLANDI</span>
             <h3 style="margin-block:0.35rem;">Güvenlik ve Çekirdek</h3>
-            <p class="small">Tekil oturum/RBAC, arşiv/PYS/CBS mantık ve mevzuat düzeltmeleri, Rust 18/18 test ve Clippy temizliği.</p>
+            <p class="small">Tekil oturum/RBAC, arşiv/PYS/CBS mevzuat düzeltmeleri, Rust 20/20 test ve Clippy temizliği.</p>
           </li>
           <li class="card reveal">
             <span class="phase-tag">FAZ 03 · TAMAMLANDI</span>
-            <h3 style="margin-block:0.35rem;">Ön Yüz ve Yeni Modüller</h3>
-            <p class="small">4 portalda XSS temizliği, çevrimdışı Leaflet ve yerel Türkçe fontlar, Kastamonu'ya özgü 7 yeni modül.</p>
+            <h3 style="margin-block:0.35rem;">Modern Tipografi &amp; Modüller</h3>
+            <p class="small">Çevrimdışı <code>Inter</code> + <code>Plus Jakarta Sans</code> + <code>JetBrains Mono</code> (24 WOFF2), 4 portalda XSS temizliği ve 7 Kastamonu modülü.</p>
           </li>
           <li class="card reveal">
-            <span class="phase-tag">FAZ 04 · TAMAMLANDI</span>
-            <h3 style="margin-block:0.35rem;">İzole Testler ve CI</h3>
-            <p class="small">252/252 Node testi (20 paket), 18/18 Rust testi, Docker imaj derlemesi, GitHub Actions CI hattı ve güncel dokümantasyon.</p>
+            <span class="phase-tag">FAZ 04–05 · TAMAMLANDI (v3.1)</span>
+            <h3 style="margin-block:0.35rem;">20 Mahalle GES, İnsansız Hizmet &amp; PQC</h3>
+            <p class="small">268/268 Node testi (23 paket), 20/20 Rust testi, Rust &harr; Node hibrit PQC, native Togg Flutter PoC ve açık standartlı Milli Teknoloji adaptörleri.</p>
           </li>
         </ol>
 
@@ -1316,21 +1538,21 @@
               </div>
             </details>
             <details class="faq" name="faq">
-              <summary>Neden tüm platform tek seferde Rust'a taşınmadı?</summary>
+              <summary>Otopark ve şarj sisteminde neden plaka bulanıklaştırılıyor?</summary>
               <div class="faq-body">
-                Mevcut SQLite veritabanları, FTS5 arama, Arşiv, CBS ve PYS iş akışlarının büyük kısmı Node.js katmanındadır. Önce aktif sistemi güvenli ve test edilebilir hale getirip eşzamanlı olarak Rust çekirdek kütüphanelerini onarmak en düşük riskli mühendislik yoludur.
+                6698 sayılı KVKK gereği araç plakası kişisel veridir. Yalnızca boş/dolu sayımı yapan uç kameralar plakaları ve yüzleri cihaz üzerinde bulanıklaştırarak veri minimizasyonu (Madde 4) uygular; rezervasyon ve sıra işlemlerinde ham plaka yerine tuzlanmış SHA-256 <code>vehicle_token_hash</code> kullanılır.
               </div>
             </details>
             <details class="faq" name="faq">
               <summary>Kapalı devre belediye ağında (intranet / air-gap) çalışır mı?</summary>
               <div class="faq-body">
-                Evet. Leaflet 1.9.4, OpenSeadragon ve <code>JetBrains Mono</code> yazı tipleri doğrudan sunucu içinde yerel olarak paketlenmiştir; temel arayüz ve yerel CBS katmanları dış CDN bağlantısı olmadan çalışır.
+                Evet. Leaflet 1.9.4, OpenSeadragon ve <code>Inter</code>, <code>Plus Jakarta Sans</code>, <code>JetBrains Mono</code> yazı tipleri doğrudan sunucu içinde yerel olarak paketlenmiştir (24 WOFF2); hiçbir portal dış CDN bağlantısı kullanmaz.
               </div>
             </details>
             <details class="faq" name="faq">
-              <summary>Ekran görüntülerindeki veriler gerçek vatandaş verisi mi?</summary>
+              <summary>Ekran görüntülerindeki ve galerideki veriler gerçek vatandaş verisi mi?</summary>
               <div class="faq-body">
-                Hayır. Tüm ekran görüntüleri geçici test veritabanı ve örnek (demo/seed) kayıtlarla alınmıştır; hiçbir gerçek kişisel veri veya kurum sırrı içermez.
+                Hayır. Tüm ekran görüntüleri geçici test veritabanı ve örnek (demo/seed) kayıtlarla alınmıştır. Galerideki gerçek şehir fotoğrafları Wikimedia Commons Creative Commons kaynaklıdır; gelecek projeksiyonu görselleri "Temsili mimari konsept" olarak işaretlidir.
               </div>
             </details>
           </div>
@@ -1520,6 +1742,62 @@
             'Açık biçimde etiketlenmiş e-Devlet kapı adaptörü'
           ],
           mobile: true
+        },
+        otopark: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/akilli_sehir/#mobility-energy',
+          src: './assets/screens/otopark-ges.png',
+          alt: '20 mahalle Kastamonu akıllı otopark, GES+BESS enerji akışı ve YEK-G EV şarj ekranı',
+          title: 'Akıllı Otopark & GES EV Şarj (20 Mahalle)',
+          desc: '815 park yeri, 63 şarj soketi, 612 kWp GES ve 1.370 kWh BESS ile Kastamonu Merkez’deki 20 mahallenin tamamını kapsayan strict FIFO ("kapan alır") şarj ağı.',
+          badges: [['EPDK 23 Mart 2026', 'badge-ok'], ['YEK-G', 'badge-ok'], ['SANDBOX', 'badge-warn']],
+          points: [
+            'Atomik BEGIN IMMEDIATE strict FIFO (15 dk / 10 dk TTL) kuyruk',
+            'KVKK Madde 4: Ham plaka yok, tuzlanmış SHA-256 vehicle_token_hash',
+            'Aktekke hibrit (2 kapalı belediye Togg filosu + 2 kamuya açık) ve %20 sadakat'
+          ],
+          mobile: false
+        },
+        insansiz: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/akilli_sehir/#unmanned-services',
+          src: './assets/screens/insansiz-hizmetler.png',
+          alt: '7/24 Pardus kiosk, SHGM SHT-İHA 2026 sivil İHA filosu ve Milli Teknoloji ekranı',
+          title: 'İnsansız Hizmetler & Milli Teknoloji',
+          desc: '6 adet Pardus 23 + Liderahenk 7/24 kiosk/akıllı dolap, 3 adet SHT-İHA 2026 uyumlu sivil İHA ve insan onaylı Alo 153 triyaj kuyruğu.',
+          badges: [['SHT-İHA 2026', 'badge-info'], ['İnsan Onaylı', 'badge-ok'], ['SANDBOX', 'badge-warn']],
+          points: [
+            'Remote ID, İHATTYS izin kontrolü ve 3 yıllık saklama zorunluluğu',
+            'Her İHA görevi telemetrisi Ed25519 + ML-DSA-65 ile imzalanır',
+            '4734 S.K. açık standartlı Milli Teknoloji adaptör ekosistemi'
+          ],
+          mobile: false
+        },
+        pqc: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/akilli_sehir/#pqc-cbom',
+          src: './assets/screens/insansiz-pqc.png',
+          alt: 'Hibrit NIST FIPS 203/204 kuantum sonrası kriptografi ve CBOM denetim ekranı',
+          title: 'Hibrit PQC (FIPS 203/204) & CBOM',
+          desc: 'Gerçek X25519+ML-KEM-768 ve Ed25519+ML-DSA-65 yazılım katmanı, Node.js ve Rust çekirdeğinde çapraz doğrulama ve canlı CBOM envanteri.',
+          badges: [['FIPS 203/204', 'badge-ok'], ['Rust <-> Node', 'badge-info'], ['FIPS 140-3: Yok', 'badge-warn']],
+          points: [
+            'Node @noble/post-quantum@0.8.1 ve Rust fips203/fips204 tam uyumlu',
+            'Dürüst sınırlar: FIPS 140-3 CMVP ve HSM/vTPM henüz yok',
+            'Canlı TLS 1.3 X25519MLKEM768 için OpenSSL 3.5+ ters proxy önerisi'
+          ],
+          mobile: false
+        },
+        togg: {
+          url: 'TruOS / TruStore PoC · apps/kastamonu_togg_app',
+          src: './assets/screens/togg-native.png',
+          alt: 'Flutter 3.50 ile geliştirilen 29 inç panoramik Togg kokpit uygulaması ekran görüntüsü',
+          title: 'Togg Native Uygulaması (Flutter PoC)',
+          desc: '29 inç geniş araç ekranı ve mobil portreye uyumlu Flutter 3.50 uygulaması; en yakın 3/20 mahalle, tek dokunuş FIFO sıra ve YEK-G / EPDK tarife kartı.',
+          badges: [['Flutter 3.50', 'badge-info'], ['Çevrimdışı Hazır', 'badge-ok'], ['TruStore PoC', 'badge-warn']],
+          points: [
+            'Cihazda tuzlanmış SHA-256 araç özeti (ham plaka çıkmaz)',
+            'Canlı TTL geri sayım ve kış / P+R aktarma önerileri',
+            'TruStore 5 aşama: Başvuru -> Değerlendirme -> NDA -> PoC -> Sözleşme'
+          ],
+          mobile: false
         }
       };
 
@@ -1579,6 +1857,16 @@
       portalImg.addEventListener('click', openLightbox);
       document.getElementById('zoomScreenBtn').addEventListener('click', openLightbox);
 
+      document.querySelectorAll('#photoGallery [data-lb-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lbTitle.textContent = btn.dataset.lbTitle || 'Görsel Önizleme';
+          lbImg.src = btn.dataset.lbSrc;
+          const innerImg = btn.querySelector('img');
+          lbImg.alt = innerImg ? innerImg.alt : lbTitle.textContent;
+          lbDialog.showModal();
+        });
+      });
+
       // Önce / Sonra Tablosu (Sorumlu ifşa uyumlu)
       const DIFFS = [
         {
@@ -1597,7 +1885,7 @@
           cat: 'security',
           label: 'Güvenlik',
           before: 'Doğrulanmamış kuantum-sonrası / vTPM iddiaları ve hatalı Merkle düğüm birleştirme.',
-          after: 'Gerçek Ed25519, AES-256-GCM, RFC 6962 Merkle yükseltmesi ve açık ADAPTÖR / SANDBOX sınırları.'
+          after: 'Gerçek hibrit NIST FIPS 203 (X25519+ML-KEM-768) ve FIPS 204 (Ed25519+ML-DSA-65) yazılım katmanı, CBOM, RFC 6962 Merkle ve dürüst FIPS 140-3/HSM etiketleri.'
         },
         {
           cat: 'legal',
