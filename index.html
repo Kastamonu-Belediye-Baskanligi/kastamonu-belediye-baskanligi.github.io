@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="T.C. Kastamonu Belediyesi Akıllı Şehirler, Dijital Kurum Arşivi, CBS, Kent Mobil ve Kurumsal Proje Yönetimi (PYS) platformunun mühendislik dönüşümü ve yeni modül tanıtımı.">
+  <meta property="og:title" content="T.C. Kastamonu Belediyesi — Akıllı Şehir ve Dijital Belediye Platformu">
+  <meta property="og:description" content="Dört entegre belediye portalı, A-Z güvenlik ve mevzuat iyileştirmeleri, Rust çekirdek onarımı ve Kastamonu'ya özgü yedi yeni akıllı şehir modülü.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kastamonu-belediye-baskanligi.github.io/">
+  <meta name="theme-color" content="#be1e1a">
+  <link rel="icon" type="image/svg+xml" href="./assets/kastamonu-belediyesi.svg">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/ibm-plex-sans-latin-ext-400-normal.woff2" crossorigin>
+  <title>T.C. Kastamonu Belediyesi | Akıllı Şehir Platformu</title>
+  <style>
+    /* Yerel latin + latin-ext fontlar — sifir dis CDN bagimliligi, tam Turkce glif destegi */
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-ext-400-normal.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-ext-500-normal.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-ext-600-normal.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-ext-700-normal.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-400-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-400-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-600-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-600-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-700-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('./fonts/jetbrains-mono-700-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    @layer reset, tokens, base, layout, components, motion;
+
+    @layer tokens {
+      :root {
+        --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, monospace;
+
+        /* Kurumsal Palet — Kastamonu Kırmızısı (#BE1E1A) ve Tarihi Altın */
+        --brand-red: #be1e1a;
+        --brand-red-hover: #991815;
+        --brand-gold: #c99700;
+
+        /* Aydınlık Kurumsal Editoryal (Varsayılan) */
+        --bg: #f7f8fa;
+        --bg-band: #eff2f6;
+        --surface: #ffffff;
+        --surface-subtle: #f1f4f8;
+        --header-bg: rgba(247, 248, 250, 0.9);
+        --border: #d7dee8;
+        --border-strong: #b4c0cf;
+
+        --ink: #0f172a;
+        --ink-secondary: #334155;
+        --ink-muted: #4b5563;
+        --accent: #a61a16;
+        --accent-gold-text: #7d5900;
+
+        --ok-text: #0b5d50;
+        --ok-bg: #e7f6f3;
+        --ok-bd: #8bd3c7;
+
+        --info-text: #0d4b7a;
+        --info-bg: #ebf4fb;
+        --info-bd: #9cc6e8;
+
+        --warn-text: #7c4d03;
+        --warn-bg: #fef6e4;
+        --warn-bd: #ebd089;
+
+        --road-text: #8b1c19;
+        --road-bg: #fdeeee;
+        --road-bd: #ebb5b4;
+
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+        --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+        --shadow-lg: 0 28px 64px rgba(15, 23, 42, 0.14);
+
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 18px;
+        --header-h: 68px;
+        --max-w: 1180px;
+        color-scheme: light;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #0b0f17;
+        --bg-band: #101622;
+        --surface: #141c2b;
+        --surface-subtle: #1a2436;
+        --header-bg: rgba(11, 15, 23, 0.88);
+        --border: #263348;
+        --border-strong: #3a4c68;
+
+        --ink: #f1f5f9;
+        --ink-secondary: #cbd5e1;
+        --ink-muted: #9fb0c7;
+        --accent: #f06d68;
+        --accent-gold-text: #f3cc4e;
+
+        --ok-text: #5eead4;
+        --ok-bg: rgba(15, 118, 110, 0.22);
+        --ok-bd: rgba(94, 234, 212, 0.42);
+
+        --info-text: #93c5fd;
+        --info-bg: rgba(29, 78, 216, 0.2);
+        --info-bd: rgba(147, 197, 253, 0.42);
+
+        --warn-text: #fcd34d;
+        --warn-bg: rgba(180, 83, 9, 0.22);
+        --warn-bd: rgba(252, 211, 77, 0.42);
+
+        --road-text: #fca5a5;
+        --road-bg: rgba(190, 30, 26, 0.22);
+        --road-bd: rgba(252, 165, 165, 0.42);
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+        --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.36);
+        --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.55);
+        color-scheme: dark;
+      }
+
+      @media (forced-colors: active) {
+        :root {
+          --border: CanvasText;
+          --border-strong: CanvasText;
+        }
+      }
+    }
+
+    @layer reset {
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--header-h) + 20px);
+        overflow-x: clip;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body, header, main, footer, section, article, aside, div, nav, ul, ol, dialog, button, table, thead, tbody, tr, th, td, details, summary, figure, figcaption, a, span, p, h1, h2, h3, h4, img, svg, form, code {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.65;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+      img, svg { display: block; max-inline-size: 100%; }
+      [hidden] { display: none; }
+      button { font: inherit; color: inherit; }
+      a { color: inherit; text-decoration: none; }
+      :focus-visible {
+        outline: 2px solid var(--brand-red);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      :root[data-theme="dark"] :focus-visible {
+        outline-color: #f3cc4e;
+      }
+    }
+
+    @layer base {
+      .skip-link {
+        position: fixed;
+        inset-block-start: -100px;
+        inset-inline-start: 16px;
+        z-index: 400;
+        padding: 10px 16px;
+        background: var(--brand-red);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: var(--radius-sm);
+      }
+      .skip-link:focus { inset-block-start: 12px; }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.86em;
+        padding: 0.12em 0.38em;
+        border-radius: 5px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-block-end: 0.75rem;
+      }
+      .kicker::before {
+        content: "";
+        inline-size: 18px;
+        block-size: 2px;
+        background: var(--brand-red);
+      }
+
+      h1 {
+        font-size: clamp(2.05rem, 1.45rem + 2.3vw, 3.25rem);
+        line-height: 1.1;
+        letter-spacing: -0.028em;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 1.25rem + 1.1vw, 2.15rem);
+        line-height: 1.18;
+        letter-spacing: -0.022em;
+        font-weight: 700;
+      }
+      h3 {
+        font-size: 1.08rem;
+        line-height: 1.32;
+        font-weight: 600;
+      }
+      .lead {
+        font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+        color: var(--ink-secondary);
+        max-inline-size: 58ch;
+      }
+      .section-lead {
+        color: var(--ink-secondary);
+        max-inline-size: 64ch;
+        margin-block-start: 0.65rem;
+      }
+    }
+
+    @layer layout {
+      .container {
+        inline-size: min(100% - 2.25rem, var(--max-w));
+        margin-inline: auto;
+      }
+      section {
+        padding-block: clamp(3.5rem, 5.5vw, 5.25rem);
+      }
+      .band {
+        background: var(--bg-band);
+        border-block: 1px solid var(--border);
+      }
+
+      /* Üst Çubuk */
+      .site-header {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 120;
+        background: var(--header-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-block-end: 1px solid var(--border);
+      }
+      .scroll-line {
+        position: absolute;
+        inset-block-end: -1px;
+        inset-inline-start: 0;
+        inline-size: 100%;
+        block-size: 2px;
+        background: linear-gradient(90deg, var(--brand-red), var(--brand-gold));
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        min-block-size: var(--header-h);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-shrink: 0;
+      }
+      .brand img {
+        inline-size: 40px;
+        block-size: 40px;
+        flex-shrink: 0;
+      }
+      .brand-meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.18;
+      }
+      .brand-name {
+        font-size: 0.92rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .brand-dept {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+      .nav-desktop {
+        margin-inline-start: auto;
+      }
+      .nav-desktop ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+      .nav-desktop a {
+        padding: 0.45rem 0.78rem;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        transition: color 0.16s ease, background-color 0.16s ease;
+      }
+      .nav-desktop a:hover {
+        color: var(--ink);
+        background: var(--surface-subtle);
+      }
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+      }
+      .menu-trigger { display: none; }
+
+      /* Hero */
+      .hero {
+        padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 5vw, 4.25rem);
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: clamp(2rem, 4.5vw, 4rem);
+        align-items: center;
+      }
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        min-inline-size: 0;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-block-start: 0.2rem;
+      }
+      .hero-figure {
+        margin: 0;
+        min-inline-size: 0;
+      }
+      .hero-image-frame {
+        border-radius: var(--radius-lg);
+        overflow: clip;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow-lg);
+        aspect-ratio: 16 / 10;
+      }
+      .hero-image-frame img {
+        inline-size: 100%;
+        block-size: 100%;
+        object-fit: cover;
+      }
+      .hero-caption {
+        margin-block-start: 0.6rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      /* Metrik Şeridi */
+      .metrics-strip {
+        margin-block-start: clamp(2.25rem, 4vw, 3.25rem);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        overflow: clip;
+      }
+      .metric-cell {
+        padding: 1.2rem 1.35rem;
+        border-inline-end: 1px solid var(--border);
+        min-inline-size: 0;
+      }
+      .metric-cell:last-child { border-inline-end: 0; }
+      .metric-num {
+        font-family: var(--font-mono);
+        font-size: clamp(1.3rem, 1.05rem + 0.7vw, 1.65rem);
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+      .metric-lbl {
+        font-size: 0.84rem;
+        color: var(--ink-muted);
+        margin-block-start: 0.28rem;
+      }
+
+      /* Bento Modül Izgarası */
+      .bento-grid {
+        margin-block-start: 2rem;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .span-6 { grid-column: span 6; }
+      .span-4 { grid-column: span 4; }
+      .span-8 { grid-column: span 8; }
+
+      /* Zaman Çizelgesi */
+      .roadmap-grid {
+        margin-block-start: 2rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .nav-desktop { display: none; }
+        .menu-trigger { display: inline-flex; }
+        .header-tools { margin-inline-start: auto; }
+        .span-6, .span-4, .span-8 { grid-column: span 6; }
+      }
+      @media (max-width: 680px) {
+        .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .metric-cell:nth-child(2) { border-inline-end: 0; }
+        .metric-cell:nth-child(1),
+        .metric-cell:nth-child(2) { border-block-end: 1px solid var(--border); }
+        .span-6, .span-4, .span-8 { grid-column: span 12; }
+        .brand-dept { display: none; }
+        .brand-name { font-size: 0.84rem; }
+        .brand img { inline-size: 34px; block-size: 34px; }
+        .brand { gap: 0.5rem; }
+        .header-inner { gap: 0.5rem; }
+        #copyBtn { display: none; }
+        .btn-icon { inline-size: 36px; block-size: 36px; min-block-size: 36px; }
+      }
+    }
+
+    @layer components {
+      /* Butonlar */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.48rem;
+        min-block-size: 42px;
+        padding: 0.55rem 1.15rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.16s ease, border-color 0.16s ease;
+      }
+      .btn:hover:not(:disabled) {
+        background: var(--surface-subtle);
+        border-color: var(--ink-muted);
+      }
+      .btn-primary {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: #ffffff;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: var(--brand-red-hover);
+        border-color: var(--brand-red-hover);
+      }
+      .btn-icon {
+        inline-size: 40px;
+        block-size: 40px;
+        min-block-size: 40px;
+        padding: 0;
+      }
+
+      /* Rozetler */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+        color: var(--ink-secondary);
+        white-space: nowrap;
+      }
+      .badge-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-text); }
+      .badge-info { background: var(--info-bg); border-color: var(--info-bd); color: var(--info-text); }
+      .badge-warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-text); }
+      .badge-road { background: var(--road-bg); border-color: var(--road-bd); color: var(--road-text); }
+
+      /* Sekmeler */
+      .tab-strip {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.32rem;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        margin-block-start: 1.75rem;
+        box-shadow: var(--shadow-sm);
+      }
+      .tab-btn {
+        min-block-size: 38px;
+        padding: 0.42rem 0.95rem;
+        border-radius: var(--radius-sm);
+        border: 0;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+      .tab-btn:hover { color: var(--ink); background: var(--surface-subtle); }
+      .tab-btn[aria-selected="true"],
+      .tab-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      /* Gerçek Portal Ekran Görüntüsü Çerçevesi */
+      .showcase-stage {
+        margin-block-start: 1.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        .showcase-stage { grid-template-columns: 1fr; }
+      }
+      .browser-frame {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        box-shadow: var(--shadow-lg);
+        overflow: clip;
+      }
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.72rem 1rem;
+        background: var(--surface-subtle);
+        border-block-end: 1px solid var(--border);
+      }
+      .browser-dots {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .browser-dots span {
+        inline-size: 10px;
+        block-size: 10px;
+        border-radius: 50%;
+        background: var(--border-strong);
+      }
+      .browser-url {
+        flex: 1;
+        min-inline-size: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 0.25rem 0.65rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .screen-surface {
+        background: var(--bg-band);
+        display: grid;
+        place-items: center;
+        padding: 0;
+      }
+      .screen-surface.is-mobile {
+        padding: 1.5rem 1rem;
+      }
+      .screen-surface img {
+        inline-size: 100%;
+        block-size: auto;
+        cursor: zoom-in;
+      }
+      .screen-surface.is-mobile img {
+        inline-size: min(100%, 340px);
+        border-radius: 22px;
+        border: 6px solid #1e293b;
+        box-shadow: var(--shadow-lg);
+      }
+      .showcase-aside {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .check-list {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+        font-size: 0.92rem;
+        color: var(--ink-secondary);
+      }
+      .check-list li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: start;
+      }
+      .check-list li::before {
+        content: "";
+        inline-size: 7px;
+        block-size: 7px;
+        margin-block-start: 0.58em;
+        border-radius: 50%;
+        background: var(--brand-red);
+        flex-shrink: 0;
+      }
+
+      /* Önce / Sonra Temiz Tablo */
+      .table-card {
+        margin-block-start: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        overflow-x: auto;
+        box-shadow: var(--shadow-sm);
+      }
+      table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        min-inline-size: 680px;
+        font-size: 0.9rem;
+      }
+      caption {
+        text-align: start;
+        padding: 0.9rem 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        border-block-end: 1px solid var(--border);
+      }
+      th, td {
+        text-align: start;
+        padding: 0.95rem 1.25rem;
+        border-block-end: 1px solid var(--border);
+        vertical-align: top;
+      }
+      tbody tr:last-child td { border-block-end: 0; }
+      th {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-muted);
+        background: var(--surface-subtle);
+        font-weight: 600;
+      }
+      .cell-before { color: var(--ink-muted); }
+      .cell-after { color: var(--ink); font-weight: 500; }
+
+      /* Kartlar */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1.4rem;
+        box-shadow: var(--shadow-sm);
+        min-inline-size: 0;
+      }
+      .module-card {
+        text-align: start;
+        inline-size: 100%;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .module-card:hover {
+        border-color: var(--brand-red);
+        box-shadow: var(--shadow-md);
+      }
+      :root[data-theme="dark"] .module-card:hover {
+        border-color: #f3cc4e;
+      }
+      .icon-chip {
+        inline-size: 40px;
+        block-size: 40px;
+        border-radius: 10px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+      }
+      .module-foot {
+        margin-block-start: auto;
+        padding-block-start: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Yol Haritası */
+      .phase-tag {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-gold-text);
+      }
+
+      /* SSS */
+      .faq-list {
+        margin-block-start: 1.75rem;
+        display: grid;
+        gap: 0.75rem;
+        max-inline-size: 820px;
+      }
+      details.faq {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+      }
+      details.faq[open] { border-color: var(--border-strong); }
+      details.faq summary {
+        padding: 1rem 1.25rem;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      details.faq summary::-webkit-details-marker { display: none; }
+      details.faq summary::after {
+        content: "+";
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      details.faq[open] summary::after { content: "−"; }
+      .faq-body {
+        padding: 0 1.25rem 1.15rem;
+        color: var(--ink-secondary);
+        font-size: 0.94rem;
+      }
+
+      /* Mobil Menü ve Toast Popover */
+      .mobile-popover {
+        margin: 0;
+        inset: calc(var(--header-h) + 8px) 1rem auto auto;
+        inline-size: min(88vw, 270px);
+        padding: 0.55rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-lg);
+      }
+      .mobile-popover ul { list-style: none; padding: 0; display: grid; gap: 0.2rem; }
+      .mobile-popover a {
+        display: block;
+        padding: 0.65rem 0.85rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+      }
+      .mobile-popover a:hover { background: var(--surface-subtle); }
+
+      .toast-popover {
+        margin: 0;
+        inset: auto 1rem 1.25rem auto;
+        padding: 0.7rem 1rem;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--ok-bd);
+        background: var(--surface);
+        color: var(--ok-text);
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        box-shadow: var(--shadow-md);
+      }
+
+      /* Dialog (Modül ve Görsel Lightbox) */
+      dialog.clean-dialog {
+        inline-size: min(92vw, 620px);
+        max-block-size: 88dvh;
+        overflow-y: auto;
+        padding: 0;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-lg);
+      }
+      dialog.clean-dialog.lightbox {
+        inline-size: min(95vw, 1240px);
+      }
+      dialog.clean-dialog::backdrop {
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(4px);
+      }
+      .dialog-pad { padding: 1.5rem; display: grid; gap: 1rem; }
+      .dialog-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block-end: 0.9rem;
+        border-block-end: 1px solid var(--border);
+      }
+      .lightbox img { inline-size: 100%; block-size: auto; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+
+      /* Alt Bilgi */
+      footer.site-footer {
+        border-block-start: 1px solid var(--border);
+        background: var(--surface);
+        padding-block: 2.5rem;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .footer-brand img { inline-size: 40px; block-size: 40px; }
+      .muted { color: var(--ink-secondary); font-size: 0.93rem; }
+      .small { color: var(--ink-muted); font-size: 0.82rem; }
+      .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    }
+
+    @layer motion {
+      @media (prefers-reduced-motion: no-preference) {
+        @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+          @keyframes progress-scale {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+          }
+          .scroll-line {
+            animation: progress-scale auto linear both;
+            animation-timeline: scroll(block root);
+            animation-range: 0% 100%;
+          }
+        }
+        @supports ((animation-timeline: view()) and (animation-range: entry)) {
+          @keyframes soft-rise {
+            entry 0% { opacity: 0.01; translate: 0 16px; }
+            entry 100% { opacity: 1; translate: 0 0; }
+          }
+          .reveal {
+            animation: soft-rise auto ease-out both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 75%;
+          }
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-heading" class="skip-link">Ana içeriğe atla</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#ust" class="brand" aria-label="T.C. Kastamonu Belediyesi Ana Sayfa">
+        <img src="./assets/kastamonu-belediyesi.svg" alt="T.C. Kastamonu Belediyesi 1868 Resmi Amblemi" width="40" height="40">
+        <span class="brand-meta">
+          <span class="brand-name">T.C. Kastamonu Belediyesi</span>
+          <span class="brand-dept">Bilgi İşlem Müdürlüğü · Akıllı Şehir</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Ana menü">
+        <ul>
+          <li><a href="#portallar">Portallar</a></li>
+          <li><a href="#donusum">Yapılan İyileştirmeler</a></li>
+          <li><a href="#moduller">Yeni Modüller</a></li>
+          <li><a href="#seffaflik">Şeffaflık</a></li>
+          <li><a href="#sss">SSS</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="btn btn-icon" id="copyBtn" aria-label="Sayfa bağlantısını kopyala" title="Bağlantıyı kopyala">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-icon" id="themeBtn" aria-label="Koyu temaya geç" title="Tema değiştir">
+          <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-icon menu-trigger" popovertarget="mobileMenu" aria-label="Menüyü aç">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-line" aria-hidden="true"></div>
+  </header>
+
+  <nav id="mobileMenu" class="mobile-popover" popover="auto" aria-label="Mobil menü">
+    <ul>
+      <li><a href="#portallar">Portallar</a></li>
+      <li><a href="#donusum">Yapılan İyileştirmeler</a></li>
+      <li><a href="#moduller">Yeni Modüller</a></li>
+      <li><a href="#seffaflik">Şeffaflık</a></li>
+      <li><a href="#sss">SSS</a></li>
+    </ul>
+  </nav>
+
+  <div id="copyToast" class="toast-popover" popover="auto" role="status" aria-live="polite">
+    Bağlantı panoya kopyalandı.
+  </div>
+
+  <main id="ust">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="kicker">T.C. Kastamonu Belediyesi · v3.0 Dönüşümü</span>
+            <h1 id="main-heading" tabindex="-1">Kastamonu için güvenilir, şeffaf ve sürdürülebilir akıllı şehir altyapısı.</h1>
+            <p class="lead">
+              Dijital Kurum Arşivi, Coğrafi Bilgi Sistemi (CBS), Kent Mobil ve Kurumsal Proje Yönetimi (PYS) portallarını tek çatı altında toplayan platform; A-Z teknik denetimle güçlendirilmiş ve şehre özgü yedi yeni modülle genişletilmiştir.
+            </p>
+            <div class="hero-actions">
+              <a href="#portallar" class="btn btn-primary">Uygulama Ekranlarını Gör</a>
+              <a href="#donusum" class="btn">Neler İyileştirildi?</a>
+            </div>
+            <p class="small">Kaynak depolar kurumsal gizlilik nedeniyle özel (private) tutulmaktadır; bu sayfa yalnızca mimari özeti ve doğrulanan çıktıları paylaşır.</p>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="hero-image-frame">
+              <img src="./assets/hero-kastamonu.jpg" alt="Kastamonu'nun tarihi konakları, Saat Kulesi, taş köprülü dere yatağı ve kalesini gün doğumunda gösteren temsili mimari görsel" width="1280" height="720" fetchpriority="high">
+            </div>
+            <figcaption class="hero-caption">
+              <span>Temsili mimari görsel — Kastamonu tarihi doku, Saat Kulesi ve Kale</span>
+              <span class="mono">41.3887° K · 33.7827° D</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="metrics-strip" aria-label="Doğrulanmış platform özet göstergeleri">
+          <div class="metric-cell">
+            <div class="metric-num">4</div>
+            <div class="metric-lbl">Entegre belediye portalı</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">26</div>
+            <div class="metric-lbl">Müdürlük kapsamı</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">7</div>
+            <div class="metric-lbl">Kastamonu'ya özgü yeni modül</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">EPSG:5255</div>
+            <div class="metric-lbl">ITRF96 / TM33 projeksiyon</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GERÇEK 4 PORTAL VİTRİNİ -->
+    <section id="portallar" class="band">
+      <div class="container">
+        <span class="kicker">01 · Uygulama Vitrini</span>
+        <h2>Dört portal, gerçek çalışan ekranlar</h2>
+        <p class="section-lead">
+          Yenilenen arayüzlerden alınan gerçek ekran görüntülerini aşağıdan sekme değiştirerek inceleyebilirsiniz. Büyütmek için ekran görüntüsüne tıklayın.
+        </p>
+
+        <div class="tab-strip" role="tablist" aria-label="Portal ekran görüntüleri" id="portalTabs">
+          <button type="button" class="tab-btn" role="tab" data-portal="arsiv" aria-selected="true" id="tab-arsiv" aria-controls="portalPanel">Dijital Kurum Arşivi</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="cbs" aria-selected="false" id="tab-cbs" aria-controls="portalPanel">Akıllı Şehir ve CBS</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="pys" aria-selected="false" id="tab-pys" aria-controls="portalPanel">PYS ve Bütçe</button>
+          <button type="button" class="tab-btn" role="tab" data-portal="mobil" aria-selected="false" id="tab-mobil" aria-controls="portalPanel">Kent Mobil</button>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="portalPanel" aria-labelledby="tab-arsiv">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url" id="portalUrl">https://yerel-ag.kastamonu.bel.tr/</div>
+            </div>
+            <div class="screen-surface" id="screenSurface">
+              <img id="portalImg" src="./assets/screens/arsiv.png" alt="T.C. Kastamonu Belediyesi Dijital Kurum Arşivi portalı arama ve müdürlük filtre ekranı" width="1440" height="900">
+            </div>
+          </div>
+
+          <aside class="showcase-aside">
+            <div class="tag-row" id="portalBadges">
+              <span class="badge badge-ok">TS 13298</span>
+              <span class="badge badge-info">SQLite FTS5</span>
+            </div>
+            <h3 id="portalTitle">Dijital Kurum Arşivi</h3>
+            <p class="muted" id="portalDesc">
+              25 müdürlüğe ait evrak ve imar paftaları için tam metin arama, OpenSeadragon pafta inceleyici, fiziksel raf doluluk matrisi ve 3473 sayılı kanun uyumlu saklama/imha iş akışı.
+            </p>
+            <ul class="check-list" id="portalPoints">
+              <li>Gerçek veritabanından hesaplanan raf ve depo doluluğu</li>
+              <li>Süresiz / A-1 korumalı ve fiziksel dosya temizlikli imha akışı</li>
+              <li>Çevrimdışı OpenSeadragon pafta görüntüleme</li>
+            </ul>
+            <button type="button" class="btn" id="zoomScreenBtn" style="align-self:flex-start;">Ekranı Büyüt</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- A-Z MÜHENDİSLİK DÖNÜŞÜMÜ -->
+    <section id="donusum">
+      <div class="container">
+        <span class="kicker">02 · A-Z Mühendislik Dönüşümü</span>
+        <h2>Denetim bulgularından kalıcı çözümlere</h2>
+        <p class="section-lead">
+          Platformun Node.js sunucusu, Rust çekirdek kütüphaneleri, dört ön yüz portalı, test altyapısı ve konteyner yapılandırması baştan sona incelendi. Aşağıda kamuya açık düzeyde özetlenen iyileştirmeler yer almaktadır.
+        </p>
+
+        <div class="tab-strip" role="group" aria-label="İyileştirme kategorileri" id="diffTabs">
+          <button type="button" class="tab-btn" data-cat="all" aria-pressed="true">Tümü</button>
+          <button type="button" class="tab-btn" data-cat="security" aria-pressed="false">Güvenlik</button>
+          <button type="button" class="tab-btn" data-cat="legal" aria-pressed="false">Mevzuat</button>
+          <button type="button" class="tab-btn" data-cat="arch" aria-pressed="false">Mimari</button>
+          <button type="button" class="tab-btn" data-cat="ui" aria-pressed="false">Arayüz</button>
+          <button type="button" class="tab-btn" data-cat="ci" aria-pressed="false">Test ve CI</button>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <caption>Tablo 1: Katman bazlı başlıca iyileştirmeler (sorumlu ifşa ilkelerine uygun özet)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Alan</th>
+                <th scope="col">Önceki Durum</th>
+                <th scope="col">Uygulanan Çözüm</th>
+              </tr>
+            </thead>
+            <tbody id="diffBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- KASTAMONU'YA ÖZGÜ 7 YENİ MODÜL -->
+    <section id="moduller" class="band">
+      <div class="container">
+        <span class="kicker">03 · Yeni Katkılar</span>
+        <h2>Kastamonu'ya özgü 7 akıllı şehir modülü</h2>
+        <p class="section-lead">
+          Genel amaçlı şablonlar yerine şehrin coğrafyası, kış koşulları, tarihi dokusu ve belediye mevzuatına göre kurgulanan modüller. Teknik kapsam için kartlara tıklayın.
+        </p>
+
+        <div class="bento-grid" id="moduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ŞEFFAFLIK MATRİSİ -->
+    <section id="seffaflik">
+      <div class="container">
+        <span class="kicker">04 · Teknik Şeffaflık</span>
+        <h2>Ne gerçek, ne adaptör / sandbox?</h2>
+        <p class="section-lead">
+          Gerçek donanım veya bakanlık sözleşmesi gerektiren hiçbir entegrasyon "aktif" olarak sunulmaz. Tüm yeteneklerin güncel durumu açıkça sınıflandırılmıştır.
+        </p>
+
+        <div class="table-card">
+          <table>
+            <caption>Tablo 2: Bileşen ve standart doğruluk sınıflandırması</caption>
+            <thead>
+              <tr>
+                <th scope="col">Bileşen / Standart</th>
+                <th scope="col">Durum</th>
+                <th scope="col">Açıklama</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kimlik Doğrulama, Oturum ve RBAC</strong></td>
+                <td><span class="badge badge-ok">GERÇEK</span></td>
+                <td><code>scrypt</code> parola özeti, zaman sabitli karşılaştırma, sunucu tarafı oturum deposu, CSRF doğrulaması ve varsayılan fail-closed (<code>401/403</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>SQLite WAL, FTS5 ve WORM Tetikleyicileri</strong></td>
+                <td><span class="badge badge-ok">GERÇEK</span></td>
+                <td>Kanonik hash zinciri, denetim tablolarında güncelleme/silme engelleyen tetikleyiciler, izole test edilebilen yedekleme ve geri yükleme.</td>
+              </tr>
+              <tr>
+                <td><strong>Klasik Kriptografi ve Merkle Ağacı</strong></td>
+                <td><span class="badge badge-ok">GERÇEK</span></td>
+                <td>Ed25519 (RFC 8032), AES-256-GCM zarf şifreleme, SHA-256/512 ve RFC 6962 tek yaprak yükseltmeli Merkle ağacı.</td>
+              </tr>
+              <tr>
+                <td><strong>Rust Çekirdek Çalışma Alanı</strong></td>
+                <td><span class="badge badge-info">ÇEKİRDEK</span></td>
+                <td><code>kb-crypto</code>, <code>kb-core</code>, <code>kb-archive</code>, <code>kb-gis</code> ve ikincil prototip <code>kb-server</code>; kritik mantık ve güvenlik hataları giderilip <strong>18/18</strong> birim ve HTTP testiyle doğrulandı.</td>
+              </tr>
+              <tr>
+                <td><strong>e-Devlet, KPS, e-Belediye ve MEGSIS</strong></td>
+                <td><span class="badge badge-warn">ADAPTÖR / SANDBOX</span></td>
+                <td>Resmi kurum sözleşmesi ve özel ağ erişimi gerektirir; ortam değişkenleri tanımlanmadığında açıkça <code>SANDBOX</code> modunda çalışır.</td>
+              </tr>
+              <tr>
+                <td><strong>TÜBİTAK Kamu SM 5070, LDAP ve Fiziksel IoT</strong></td>
+                <td><span class="badge badge-warn">ADAPTÖR / SANDBOX</span></td>
+                <td>Gerçek PKCS#11 akıllı kart, LDAPS sunucusu veya saha sensör ağı bağlanana kadar simülasyon etiketli SPI adaptörü olarak çalışır.</td>
+              </tr>
+              <tr>
+                <td><strong>Kuantum Sonrası (FIPS 203/204) ve vTPM</strong></td>
+                <td><span class="badge badge-road">YOL HARİTASI</span></td>
+                <td>Doğrulanmamış yer tutucu iddialar kaldırıldı; standart PQC kütüphaneleri ve donanım HSM/TPM entegrasyonu bir sonraki faz hedefidir.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- YOL HARİTASI VE SSS -->
+    <section id="sss" class="band">
+      <div class="container">
+        <span class="kicker">05 · Yol Haritası</span>
+        <h2>Dönüşüm adımları</h2>
+        <ol class="roadmap-grid">
+          <li class="card reveal">
+            <span class="phase-tag">FAZ 01 · TAMAMLANDI</span>
+            <h3 style="margin-block:0.35rem;">Depo Hijyeni ve Standart</h3>
+            <p class="small">Çift dosya ve log temizliği, Docker/kurulum betikleri, <code>.env.example</code> ve MIT lisans bütünlüğü.</p>
+          </li>
+          <li class="card reveal">
+            <span class="phase-tag">FAZ 02 · TAMAMLANDI</span>
+            <h3 style="margin-block:0.35rem;">Güvenlik ve Çekirdek</h3>
+            <p class="small">Tekil oturum/RBAC, arşiv/PYS/CBS mantık ve mevzuat düzeltmeleri, Rust 18/18 test ve Clippy temizliği.</p>
+          </li>
+          <li class="card reveal">
+            <span class="phase-tag">FAZ 03 · TAMAMLANDI</span>
+            <h3 style="margin-block:0.35rem;">Ön Yüz ve Yeni Modüller</h3>
+            <p class="small">4 portalda XSS temizliği, çevrimdışı Leaflet ve yerel Türkçe fontlar, Kastamonu'ya özgü 7 yeni modül.</p>
+          </li>
+          <li class="card reveal">
+            <span class="phase-tag">FAZ 04 · SON DOĞRULAMA</span>
+            <h3 style="margin-block:0.35rem;">İzole Testler ve CI</h3>
+            <p class="small">Geçici dizinde HTTP/güvenlik testleri, GitHub Actions CI hattı ve güncel teknik dokümantasyon.</p>
+          </li>
+        </ol>
+
+        <div style="margin-block-start:3.75rem;">
+          <span class="kicker">06 · Sıkça Sorulan Sorular</span>
+          <h2>Kısa yanıtlar</h2>
+          <div class="faq-list">
+            <details class="faq" name="faq">
+              <summary>Kaynak depoları neden gizli tutuluyor?</summary>
+              <div class="faq-body">
+                Kurumsal yapılandırma, iç entegrasyon şemaları ve aktif güvenlik sertleştirmesi nedeniyle ana geliştirme depoları özel (private) tutulmaktadır. Bu sayfa yalnızca yapılan mimari iyileştirmeleri ve yeni akıllı şehir modüllerini kamuya açık olarak özetler.
+              </div>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Neden tüm platform tek seferde Rust'a taşınmadı?</summary>
+              <div class="faq-body">
+                Mevcut SQLite veritabanları, FTS5 arama, Arşiv, CBS ve PYS iş akışlarının büyük kısmı Node.js katmanındadır. Önce aktif sistemi güvenli ve test edilebilir hale getirip eşzamanlı olarak Rust çekirdek kütüphanelerini onarmak en düşük riskli mühendislik yoludur.
+              </div>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Kapalı devre belediye ağında (intranet / air-gap) çalışır mı?</summary>
+              <div class="faq-body">
+                Evet. Leaflet 1.9.4, OpenSeadragon ve <code>JetBrains Mono</code> yazı tipleri doğrudan sunucu içinde yerel olarak paketlenmiştir; temel arayüz ve yerel CBS katmanları dış CDN bağlantısı olmadan çalışır.
+              </div>
+            </details>
+            <details class="faq" name="faq">
+              <summary>Ekran görüntülerindeki veriler gerçek vatandaş verisi mi?</summary>
+              <div class="faq-body">
+                Hayır. Tüm ekran görüntüleri geçici test veritabanı ve örnek (demo/seed) kayıtlarla alınmıştır; hiçbir gerçek kişisel veri veya kurum sırrı içermez.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/kastamonu-belediyesi.svg" alt="T.C. Kastamonu Belediyesi Amblemi" width="40" height="40">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">T.C. Kastamonu Belediyesi · Bilgi İşlem Müdürlüğü</div>
+          <p class="small">Sistem Mimarı: Ozan Özdil ve Kastamonu Belediyesi · MIT Lisansı · Sıfır Emoji Politikası</p>
+        </div>
+      </div>
+      <div class="tag-row">
+        <span class="badge mono">EPSG:5255</span>
+        <span class="badge mono">41.3887° K · 33.7827° D</span>
+        <span class="badge badge-info mono">v3.0 DÖNÜŞÜM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modül Detay Penceresi -->
+  <dialog id="moduleDialog" class="clean-dialog" closedby="any" aria-labelledby="dlgTitle">
+    <div class="dialog-pad">
+      <div class="dialog-top">
+        <div>
+          <span class="badge badge-info" id="dlgCat">MODÜL</span>
+          <h2 id="dlgTitle" style="font-size:1.35rem; margin-block-start:0.45rem;">Modül Başlığı</h2>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-icon" aria-label="Pencereyi kapat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <p class="muted" id="dlgSummary"></p>
+      <ul class="check-list" id="dlgPoints"></ul>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding-block-start:0.75rem; border-block-start:1px solid var(--border);">
+        <span class="small mono" id="dlgMeta"></span>
+        <form method="dialog">
+          <button type="submit" class="btn btn-primary">Kapat</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Ekran Görüntüsü Büyütme Penceresi -->
+  <dialog id="lightboxDialog" class="clean-dialog lightbox" closedby="any" aria-labelledby="lbTitle">
+    <div class="dialog-pad">
+      <div class="dialog-top">
+        <h2 id="lbTitle" style="font-size:1.15rem;">Ekran Önizlemesi</h2>
+        <form method="dialog">
+          <button type="submit" class="btn btn-icon" aria-label="Önizlemeyi kapat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <img id="lbImg" src="" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Tema Seçici (Varsayılan: Aydınlık Kurumsal)
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const iconMoon = document.getElementById('iconMoon');
+      const iconSun = document.getElementById('iconSun');
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        const dark = theme === 'dark';
+        iconMoon.hidden = dark;
+        iconSun.hidden = !dark;
+        themeBtn.setAttribute('aria-label', dark ? 'Aydınlık temaya geç' : 'Koyu temaya geç');
+      }
+
+      try {
+        const saved = localStorage.getItem('kst-pages-theme');
+        if (saved === 'light' || saved === 'dark') setTheme(saved);
+        else setTheme('light');
+      } catch (_) {
+        setTheme('light');
+      }
+
+      themeBtn.addEventListener('click', () => {
+        const next = (root.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light';
+        setTheme(next);
+        try { localStorage.setItem('kst-pages-theme', next); } catch (_) {}
+      });
+
+      // Bağlantı Kopyalama
+      const copyBtn = document.getElementById('copyBtn');
+      const copyToast = document.getElementById('copyToast');
+      let toastTimer = null;
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(window.location.href);
+          }
+          if (typeof copyToast.showPopover === 'function') {
+            copyToast.showPopover();
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+              try { copyToast.hidePopover(); } catch (_) {}
+            }, 2200);
+          }
+        } catch (_) {}
+      });
+
+      // Mobil Menü Kapatma
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (typeof mobileMenu.hidePopover === 'function') {
+            try { mobileMenu.hidePopover(); } catch (_) {}
+          }
+        });
+      });
+
+      // 4 Gerçek Portal Ekran Görüntüsü Vitrini
+      const PORTALS = {
+        arsiv: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/',
+          src: './assets/screens/arsiv.png',
+          alt: 'T.C. Kastamonu Belediyesi Dijital Kurum Arşivi portalı arama ve müdürlük filtre ekranı',
+          title: 'Dijital Kurum Arşivi',
+          desc: '25 müdürlüğe ait evrak ve imar paftaları için tam metin arama, OpenSeadragon pafta inceleyici, fiziksel raf doluluk matrisi ve 3473 sayılı kanun uyumlu saklama/imha iş akışı.',
+          badges: [['TS 13298', 'badge-ok'], ['SQLite FTS5', 'badge-info']],
+          points: [
+            'Gerçek veritabanından hesaplanan raf ve depo doluluğu',
+            'Süresiz / A-1 korumalı ve fiziksel dosya temizlikli imha akışı',
+            'Çevrimdışı OpenSeadragon pafta görüntüleme'
+          ],
+          mobile: false
+        },
+        cbs: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/akilli_sehir/',
+          src: './assets/screens/akilli-sehir.png',
+          alt: 'Kastamonu Belediyesi Akıllı Şehir ve CBS Komuta Merkezi yerel Leaflet harita ekranı',
+          title: 'Akıllı Şehir ve CBS Komuta Merkezi',
+          desc: '26 müdürlüğe ait saha katmanlarını, canlı filo ve kapalı yol kayıtlarını yerel paketlenmiş Leaflet 1.9.4 altyapısı üzerinde sunar; harici harita katmanları açıkça etiketlenmiştir.',
+          badges: [['Offline Leaflet 1.9.4', 'badge-ok'], ['EPSG:5255', 'badge-info']],
+          points: [
+            'Karaçomak taşkın riski ve kış operasyon katmanlarına hazır yapı',
+            'Dış CDN olmadan çalışan yerel karo katmanı ve arayüz',
+            'Çakışımsız ve RFC 7946 uyumlu mahalle sınır verisi'
+          ],
+          mobile: false
+        },
+        pys: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/pys/',
+          src: './assets/screens/pys.png',
+          alt: 'Kastamonu Belediyesi Kurumsal Proje Yönetimi (PYS) Başkanlık BI Paneli',
+          title: 'Kurumsal Proje Yönetimi (PYS)',
+          desc: '5393 sayılı kanun stratejik plan bağlantısı, 5018 kuruş hassasiyetli ödenek kontrolü, Maker-Checker çift onay, EVM (EV = BAC * %) ve GVK %5 stopajlı hakediş hesapları.',
+          badges: [['5018 / 4734 / 4735', 'badge-ok'], ['ADAPTÖR / SANDBOX', 'badge-warn']],
+          points: [
+            'Dürüst TÜBİTAK e-imza ve bakanlık entegrasyonu sandbox rozeti',
+            'Tekil hakediş onay kilidi ve durum makinesi',
+            'Doğru ITRF96 / TM33 (EPSG:5255) koordinat standardı'
+          ],
+          mobile: false
+        },
+        mobil: {
+          url: 'https://yerel-ag.kastamonu.bel.tr/mobil/',
+          src: './assets/screens/mobil.png',
+          alt: 'Kastamonu Belediyesi Kent Mobil ve Saha vatandaş portalı giriş ekranı',
+          title: 'Kent Mobil ve Saha Portalı',
+          desc: 'Vatandaş ihbar (Çek-Gönder v2), nöbetçi eczane ve toplanma alanı bulucu, kapalı yol bilgisi ve cenaze duyurularını erişilebilir mobil düzende sunar.',
+          badges: [['WCAG AA Kontrast', 'badge-ok'], ['e-Devlet SANDBOX', 'badge-warn']],
+          points: [
+            'Yakınlaştırmayı engellemeyen mobil öncelikli viewport',
+            'Algoritmik Mod-10 / Mod-11 TCKN doğrulaması',
+            'Açık biçimde etiketlenmiş e-Devlet kapı adaptörü'
+          ],
+          mobile: true
+        }
+      };
+
+      const portalBtns = document.querySelectorAll('#portalTabs .tab-btn');
+      const portalPanel = document.getElementById('portalPanel');
+      const portalUrl = document.getElementById('portalUrl');
+      const portalImg = document.getElementById('portalImg');
+      const screenSurface = document.getElementById('screenSurface');
+      const portalTitle = document.getElementById('portalTitle');
+      const portalDesc = document.getElementById('portalDesc');
+      const portalBadges = document.getElementById('portalBadges');
+      const portalPoints = document.getElementById('portalPoints');
+      const lbDialog = document.getElementById('lightboxDialog');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+
+      function showPortal(key) {
+        const p = PORTALS[key];
+        if (!p) return;
+        portalBtns.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.portal === key)));
+        portalPanel.setAttribute('aria-labelledby', 'tab-' + key);
+        portalUrl.textContent = p.url;
+        portalImg.src = p.src;
+        portalImg.alt = p.alt;
+        portalImg.width = p.mobile ? 824 : 1440;
+        portalImg.height = p.mobile ? 1720 : 900;
+        screenSurface.classList.toggle('is-mobile', p.mobile);
+        portalTitle.textContent = p.title;
+        portalDesc.textContent = p.desc;
+
+        portalBadges.textContent = '';
+        p.badges.forEach(([label, cls]) => {
+          const span = document.createElement('span');
+          span.className = 'badge ' + cls;
+          span.textContent = label;
+          portalBadges.appendChild(span);
+        });
+
+        portalPoints.textContent = '';
+        p.points.forEach((pt) => {
+          const li = document.createElement('li');
+          li.textContent = pt;
+          portalPoints.appendChild(li);
+        });
+      }
+
+      portalBtns.forEach((btn) => {
+        btn.addEventListener('click', () => showPortal(btn.dataset.portal));
+      });
+
+      function openLightbox() {
+        lbTitle.textContent = portalTitle.textContent;
+        lbImg.src = portalImg.src;
+        lbImg.alt = portalImg.alt;
+        lbDialog.showModal();
+      }
+      portalImg.addEventListener('click', openLightbox);
+      document.getElementById('zoomScreenBtn').addEventListener('click', openLightbox);
+
+      // Önce / Sonra Tablosu (Sorumlu ifşa uyumlu)
+      const DIFFS = [
+        {
+          cat: 'security',
+          label: 'Güvenlik',
+          before: 'İstemci başlıklarına güvenen ve varsayılan yöneticiye düşen akış; sabit anahtar ve açık CORS.',
+          after: 'scrypt parola özeti, sunucu tarafı oturum, CSRF koruması, izin listeli CORS ve varsayılan fail-closed (401/403).'
+        },
+        {
+          cat: 'security',
+          label: 'Güvenlik',
+          before: 'Kaçışlanmamış HTML/SVG çıktıları, satır içi olay işleyicileri ve gevşek dosya yolu denetimleri.',
+          after: 'Merkezi HTML kaçışlama yardımcısı, olay delegasyonu, gerçek dizin sınırı doğrulaması ve SVG sandbox.'
+        },
+        {
+          cat: 'security',
+          label: 'Güvenlik',
+          before: 'Doğrulanmamış kuantum-sonrası / vTPM iddiaları ve hatalı Merkle düğüm birleştirme.',
+          after: 'Gerçek Ed25519, AES-256-GCM, RFC 6962 Merkle yükseltmesi ve açık ADAPTÖR / SANDBOX sınırları.'
+        },
+        {
+          cat: 'legal',
+          label: 'Mevzuat',
+          before: 'Hatalı EVM formülü (EV = PV * %) ve bütçe hesabında ondalık/sınır kontrol boşlukları.',
+          after: 'Standart EV = BAC * % formülü, tam sayı kuruş hassasiyetli 5018 kontrolü ve doğru madde atıfları.'
+        },
+        {
+          cat: 'legal',
+          label: 'Mevzuat',
+          before: '3473 S.K. imha öncelik hatası; eksik GVK stopaj, fiyat farkı, KDV ve teminat kuralları.',
+          after: 'Süresiz / A-1 koruması, fiziksel dosya temizliği, %5 stopaj, fiyat farkı, 4735 %10/%20 ve 4734 en az %6 teminat.'
+        },
+        {
+          cat: 'arch',
+          label: 'Mimari',
+          before: 'Çift middleware, gölgelenen geçmiş uç noktası, boş başlayan seed ve yanlış EPSG kodu.',
+          after: 'Tek Express 5 zinciri, tekrarlanabilir seed, aktif WORM tetikleyicileri ve Kastamonu EPSG:5255.'
+        },
+        {
+          cat: 'ui',
+          label: 'Arayüz',
+          before: 'Dış CDN bağımlılığı, düşük kontrastlı metinler, görünmez işlem butonu ve kırık baskı düzeni.',
+          after: 'Yerel Leaflet ve JetBrains Mono WOFF2, WCAG AA kontrast, modal yazdırma ve tam Türkçe glif uyumu.'
+        },
+        {
+          cat: 'ci',
+          label: 'Test ve CI',
+          before: 'Canlı veritabanlarını kirleten testler, yanıltıcı onaylar ve otomatik CI eksikliği.',
+          after: 'Geçici dizin izolasyonu, gerçek HTTP/güvenlik testleri, Rust fmt/clippy/test ve GitHub Actions CI.'
+        }
+      ];
+
+      const diffBody = document.getElementById('diffBody');
+      function renderDiffs(cat) {
+        diffBody.textContent = '';
+        const items = cat === 'all' ? DIFFS : DIFFS.filter((d) => d.cat === cat);
+        items.forEach((d) => {
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td');
+          const b = document.createElement('span');
+          b.className = 'badge badge-info';
+          b.textContent = d.label;
+          td1.appendChild(b);
+
+          const td2 = document.createElement('td');
+          td2.className = 'cell-before';
+          td2.textContent = d.before;
+
+          const td3 = document.createElement('td');
+          td3.className = 'cell-after';
+          td3.textContent = d.after;
+
+          tr.append(td1, td2, td3);
+          diffBody.appendChild(tr);
+        });
+      }
+      renderDiffs('all');
+
+      document.querySelectorAll('#diffTabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#diffTabs .tab-btn').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderDiffs(btn.dataset.cat);
+        });
+      });
+
+      // Kastamonu'ya Özgü 7 Büyüme Modülü
+      const ICONS = {
+        water: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>',
+        snow: '<path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>',
+        home: '<path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+        database: '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>',
+        camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>',
+        plug: '<path d="M12 22v-5"></path><path d="M9 8V2M15 8V2"></path><path d="M18 8v4a6 6 0 0 1-12 0V8z"></path>'
+      };
+
+      const MODULES = [
+        {
+          span: 'span-6',
+          icon: 'water',
+          cat: 'İklim ve Afet',
+          title: 'Karaçomak Deresi Taşkın ve İklim Erken Uyarı',
+          summary: 'Şehir merkezinden geçen dere hattında yağış ve su seviyesi eşiklerine göre risk bölgesi katmanı ve uyarı sınıflandırması.',
+          points: [
+            'Standartlaştırılmış Karaçomak Deresi kimliği ve risk bölgesi GeoJSON katmanı',
+            'Su seviyesi ve debi okumaları için yetkilendirilmiş veri girişi',
+            'Normal, Dikkat ve Alarm eşik kuralları'
+          ],
+          meta: 'Modül // İklim ve Erken Uyarı'
+        },
+        {
+          span: 'span-6',
+          icon: 'snow',
+          cat: 'Saha Operasyonu',
+          title: 'Kış ve Kar Mücadelesi Komuta Merkezi',
+          summary: 'Kastamonu kış koşulları için öncelikli kar küreme ve tuzlama güzergâhları, görev atama ve tuz stok takibi.',
+          points: [
+            'Hastane, okul ve ana arter öncelikli koridor tanımları',
+            'Araç görev açma ve durum güncelleme iş akışı',
+            'Depo bazlı tuz ve solüsyon stok hareket kaydı'
+          ],
+          meta: 'Modül // Kış Operasyonları'
+        },
+        {
+          span: 'span-4',
+          icon: 'home',
+          cat: 'Kültürel Miras',
+          title: 'Tarihi Konaklar Dijital İkizi',
+          summary: 'Tescilli konakların envanteri, restorasyon aşamaları ve arşiv pafta kayıtlarıyla çapraz eşleştirme.',
+          points: [
+            'Ada/parsel ve yapım dönemi meta verisi',
+            'Restorasyon zaman çizelgesi kayıtları',
+            'EPSG:5255 uyumlu konum verisi'
+          ],
+          meta: 'Modül // Kültürel Miras'
+        },
+        {
+          span: 'span-4',
+          icon: 'shield',
+          cat: 'Acil Durum',
+          title: 'Toplanma Alanları ve Nöbetçi Eczane',
+          summary: 'Konuma göre Haversine formülüyle en yakın toplanma alanı ve nöbetçi eczaneyi sıralayan modül.',
+          points: [
+            'Kastamonu Merkez sınır doğrulaması',
+            'Kapasite ve olanak etiketleri',
+            'Mobil portal üzerinden hızlı erişim'
+          ],
+          meta: 'Modül // Vatandaş Erişimi'
+        },
+        {
+          span: 'span-4',
+          icon: 'database',
+          cat: 'Şeffaf Belediye',
+          title: 'Açık Veri Portalı v2 (DCAT-AP)',
+          summary: 'Kişisel veriden arındırılmış JSON-LD katalog, GeoJSON ve formül enjeksiyon korumalı CSV çıktısı.',
+          points: [
+            'Özyinelemeli KVKK/PII temizliği',
+            'JSON, GeoJSON ve güvenli CSV dışa aktarımı',
+            'Güncel kayıt durumlarına göre doğru sayım'
+          ],
+          meta: 'Modül // Açık Veri'
+        },
+        {
+          span: 'span-8',
+          icon: 'camera',
+          cat: 'Vatandaş Katılımı',
+          title: 'Çek-Gönder v2 İhbar ve Takip Sistemi',
+          summary: 'Görsel türü/magic-byte kontrolü, EXIF gizlilik temizliği, GPS sınır doğrulaması ve tahmin edilemez kriptografik takip kodu.',
+          points: [
+            'Boyut ve içerik imzası doğrulamalı fotoğraf yükleme',
+            'Tahmin edilemez takip kodu ve QR verisi',
+            'Müdürlük atama, durum geçişi ve SLA takibi'
+          ],
+          meta: 'Modül // Katılımcı Belediye'
+        },
+        {
+          span: 'span-4',
+          icon: 'plug',
+          cat: 'Entegrasyon',
+          title: 'SPI Dış Adaptör Kaydı',
+          summary: 'e-Devlet, KPS, MEGSIS, e-Belediye, TÜBİTAK Kamu SM ve LDAP bağlantılarının gerçek veya sandbox durumunu gösterir.',
+          points: [
+            'Yapılandırma yoksa dürüst SANDBOX etiketi',
+            'Ortam değişkeni tabanlı bağlantı şablonu',
+            'Gizli anahtarların istemciden izole edilmesi'
+          ],
+          meta: 'Modül // Adaptör Yönetişimi'
+        }
+      ];
+
+      const moduleGrid = document.getElementById('moduleGrid');
+      const dlg = document.getElementById('moduleDialog');
+      const dlgCat = document.getElementById('dlgCat');
+      const dlgTitle = document.getElementById('dlgTitle');
+      const dlgSummary = document.getElementById('dlgSummary');
+      const dlgPoints = document.getElementById('dlgPoints');
+      const dlgMeta = document.getElementById('dlgMeta');
+
+      MODULES.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'card module-card reveal ' + m.span;
+        btn.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <span class="icon-chip" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">${ICONS[m.icon]}</svg>
+            </span>
+            <span class="badge">${m.cat}</span>
+          </div>
+          <h3>${m.title}</h3>
+          <p class="muted">${m.summary}</p>
+          <span class="module-foot"><span>Kapsamı görüntüle</span><span aria-hidden="true">-&gt;</span></span>`;
+        btn.addEventListener('click', () => {
+          dlgCat.textContent = m.cat;
+          dlgTitle.textContent = m.title;
+          dlgSummary.textContent = m.summary;
+          dlgPoints.textContent = '';
+          m.points.forEach((pt) => {
+            const li = document.createElement('li');
+            li.textContent = pt;
+            dlgPoints.appendChild(li);
+          });
+          dlgMeta.textContent = m.meta;
+          dlg.showModal();
+        });
+        moduleGrid.appendChild(btn);
+      });
+
+      // Scroll Progress Yedeği
+      const supportsScroll = CSS.supports && CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bar = document.querySelector('.scroll-line');
+      if (!supportsScroll && !reduced && bar) {
+        const update = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0})`;
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+      }
+    })();
+  </script>
+</body>
+</html>
